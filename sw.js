@@ -1,4 +1,4 @@
-const CACHE_NAME = "training-log-cache-v48";
+const CACHE_NAME = "training-log-cache-v49";
 const urlsToCache = [
   "./",
   "./index.html",

@@ -96,7 +96,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // --- RENDER FUNCTIONS ---
   const renderCurrentWorkout = async () => {
-    currentWorkoutList.innerHTML = "";
+    currentWorkoutList.replaceChildren();
     const hasWorkout = currentWorkout.length > 0;
     saveWorkoutBtn.disabled = !hasWorkout;
     currentWorkoutSection.classList.toggle("hidden", !hasWorkout);
@@ -213,7 +213,7 @@ document.addEventListener("DOMContentLoaded", () => {
       (ex) => !currentWorkoutExerciseNames.includes(ex.name),
     );
 
-    exerciseSelect.innerHTML = "";
+    exerciseSelect.replaceChildren();
 
     const barbellExercises = availableExercises.filter(
       (ex) => !ex.category || ex.category === "barbell",
@@ -580,7 +580,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    platesContainer.innerHTML = "";
+    platesContainer.replaceChildren();
 
     plates.plates.forEach((plateItem) => {
       const plateWeight = plateItem.weight || plateItem;

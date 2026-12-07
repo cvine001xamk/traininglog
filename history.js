@@ -37,7 +37,7 @@ let currentOffset = 0;
 
 export async function renderHistory() {
   currentOffset = 0;
-  historyList.innerHTML = "";
+  historyList.replaceChildren();
 
   const total = await db.workouts.count();
   if (total === 0) {
@@ -179,7 +179,7 @@ const showEditView = (article, workout) => {
   const exercisesContainer = article.querySelector(".exercises-container");
   const header = article.querySelector("header");
   header.hidden = true;
-  exercisesContainer.innerHTML = "";
+  exercisesContainer.replaceChildren();
 
   workout.exercises.forEach((ex, index) => {
     const form = document.createElement("form");
@@ -259,7 +259,7 @@ const showEditView = (article, workout) => {
   cancelBtn.textContent = "Cancel";
   cancelBtn.className = "secondary";
   cancelBtn.onclick = () => {
-    historyList.innerHTML = "";
+    historyList.replaceChildren();
     renderHistory();
   };
 

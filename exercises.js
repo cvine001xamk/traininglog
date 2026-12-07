@@ -430,7 +430,7 @@ export function manageExercises() {
 
 const renderPlateList = async () => {
   const plates = await db.plates.orderBy("weight").reverse().toArray();
-  plateList.innerHTML = "";
+  plateList.replaceChildren();
 
   if (plates.length === 0) {
     plateList.innerHTML =
@@ -466,7 +466,7 @@ const renderPlateList = async () => {
 
 const renderExerciseManagementList = async () => {
   const exercises = await getOrderedExercises();
-  exerciseList.innerHTML = "";
+  exerciseList.replaceChildren();
   exercises.forEach((ex) => {
     const item = document.createElement("article");
     item.classList.add("exercise-list-item", "exercise-manage-item");
