@@ -8,6 +8,7 @@
 
 /* General Body & Typography */
 :root {
+  color-scheme: dark;
   --primary-color: #3399ff;
   --secondary-color: #99aab5;
   --background-color: #050c38;
@@ -103,7 +104,6 @@ header {
   padding-bottom: env(safe-area-inset-bottom);
   background-color: rgba(5, 12, 56, 0.92);
   backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border-top: 1px solid rgba(103, 0, 163, 0.4);
   z-index: 900;
 }
@@ -373,7 +373,6 @@ select:focus-visible {
 article {
   background: rgba(27, 32, 98, 0.45);
   backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(103, 0, 163, 0.4);
   border-radius: 8px;
   padding: var(--space-4);
@@ -1300,23 +1299,58 @@ dialog {
   max-width: min(90vw, 360px);
   width: 100%;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
-  animation: dialog-in 0.2s ease-out;
+  opacity: 0;
+  transition:
+    opacity 0.2s ease-out,
+    transform 0.2s ease-out,
+    overlay 0.2s allow-discrete,
+    display 0.2s allow-discrete;
+}
+
+dialog[open] {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: scale(1) translateY(0);
+
+    @starting-style {
+      transform: scale(0.95) translateY(8px);
+    }
+  }
 }
 
 dialog::backdrop {
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0);
+  backdrop-filter: blur(0px);
+  transition:
+    background-color 0.2s ease-out,
+    backdrop-filter 0.2s ease-out,
+    overlay 0.2s allow-discrete,
+    display 0.2s allow-discrete;
 }
 
-@keyframes dialog-in {
-  from {
-    opacity: 0;
-    transform: scale(0.95) translateY(8px);
+dialog[open]::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+
+  @starting-style {
+    background: rgba(0, 0, 0, 0);
+    backdrop-filter: blur(0px);
   }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
